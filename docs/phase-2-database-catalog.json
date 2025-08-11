@@ -1,0 +1,299 @@
+{
+  "phase": "Phase 2 - Database Design & Catalog",
+  "duration": "1 week",
+  "description": "Schema design, admin/vendor product CRUD, and database indexing strategy",
+  "goals": [
+    "Design comprehensive database schemas for e-commerce",
+    "Implement product and category management",
+    "Setup vendor onboarding and approval system",
+    "Create efficient indexing strategy for performance"
+  ],
+  "deliverables": [
+    "Mongoose models for all entities",
+    "Seed script for sample data",
+    "Admin-only endpoints for category and product management",
+    "Vendor product CRUD operations"
+  ],
+  "core_schemas": [
+    {
+      "name": "User",
+      "description": "Extended user model with vendor capabilities",
+      "fields": [
+        "name (required)",
+        "email (required, unique, lowercase)",
+        "passwordHash (required)",
+        "role (enum: customer/vendor/admin, default: customer)",
+        "isVendorApproved (boolean, default: false)",
+        "vendorRef (ObjectId ref to Vendor)",
+        "profile: { phone, address, avatar }",
+        "createdAt, updatedAt (timestamps)"
+      ],
+      "status": "pending"
+    },
+    {
+      "name": "Vendor",
+      "description": "Vendor shop information and KYC status",
+      "fields": [
+        "user (ObjectId ref to User, required)",
+        "shopName (required)",
+        "description",
+        "KYC: { docs: [String], verified: boolean, default: false }",
+        "address: { street, city, state, zipCode, country }",
+        "contact: { phone, email, website }",
+        "status: { enum: pending, active, suspended, default: pending }",
+        "createdAt, updatedAt (timestamps)"
+      ],
+      "status": "pending"
+    },
+    {
+      "name": "Category",
+      "description": "Product categories with nested structure support",
+      "fields": [
+        "name (required)",
+        "slug (required, unique, index)",
+        "description",
+        "parent (ObjectId ref to Category, for nested categories)",
+        "image",
+        "isActive (boolean, default: true)",
+        "createdAt, updatedAt (timestamps)"
+      ],
+      "status": "pending"
+    },
+    {
+      "name": "Product",
+      "description": "Product information with vendor association",
+      "fields": [
+        "name (required)",
+        "slug (required, unique, index)",
+        "vendor (ObjectId ref to Vendor, required)",
+        "price (required, store in paise/cents)",
+        "description",
+        "shortDescription",
+        "categories: [{ ObjectId ref to Category }]",
+        "attributes: { type: Mixed, flexible for varying product data }",
+        "images: [String]",
+        "stock (default: 0)",
+        "reservedStock (for in-progress carts)",
+        "isPublished (boolean, default: false)",
+        "isFeatured (boolean, default: false)",
+        "tags: [String]",
+        "createdAt, updatedAt (timestamps)"
+      ],
+      "status": "pending"
+    },
+    {
+      "name": "Order",
+      "description": "Customer orders with items and payment status",
+      "fields": [
+        "user (ObjectId ref to User, required)",
+        "items: [{ product, name, price, quantity, vendor }]",
+        "totalAmount (required)",
+        "subtotal",
+        "tax",
+        "shipping",
+        "discount",
+        "payment: { paymentId, method, status: enum }",
+        "status: { enum: pending, confirmed, processing, shipped, delivered, cancelled }",
+        "shippingAddress: { street, city, state, zipCode, country }",
+        "billingAddress: { street, city, state, zipCode, country }",
+        "trackingNumber",
+        "estimatedDelivery",
+        "createdAt, updatedAt (timestamps)"
+      ],
+      "status": "pending"
+    },
+    {
+      "name": "OrderItem",
+      "description": "Individual items within an order",
+      "fields": [
+        "order (ObjectId ref to Order, required)",
+        "product (ObjectId ref to Product, required)",
+        "name (required)",
+        "price (required)",
+        "quantity (required)",
+        "vendor (ObjectId ref to Vendor, required)",
+        "totalPrice (price * quantity)",
+        "createdAt, updatedAt (timestamps)"
+      ],
+      "status": "pending"
+    },
+    {
+      "name": "Payment",
+      "description": "Payment transaction records",
+      "fields": [
+        "order (ObjectId ref to Order, required)",
+        "paymentId (required, unique)",
+        "gateway (enum: stripe, razorpay, cod)",
+        "amount (required)",
+        "currency (default: INR)",
+        "status: { enum: pending, paid, failed, refunded }",
+        "gatewayResponse (store gateway response data)",
+        "createdAt, updatedAt (timestamps)"
+      ],
+      "status": "pending"
+    },
+    {
+      "name": "Cart",
+      "description": "Shopping cart for customers (optional - can be client-side)",
+      "fields": [
+        "user (ObjectId ref to User, required)",
+        "items: [{ product, quantity, addedAt }]",
+        "expiresAt (cart expiration)",
+        "createdAt, updatedAt (timestamps)"
+      ],
+      "status": "pending"
+    }
+  ],
+  "indexing_strategy": [
+    {
+      "collection": "Product",
+      "indexes": [
+        "slug (unique)",
+        "vendor",
+        "categories",
+        "price",
+        "isPublished",
+        "isFeatured",
+        "name (text index)",
+        "description (text index)"
+      ],
+      "status": "pending"
+    },
+    {
+      "collection": "Order",
+      "indexes": [
+        "user",
+        "status",
+        "createdAt",
+        "vendor (for vendor orders)",
+        "payment.status"
+      ],
+      "status": "pending"
+    },
+    {
+      "collection": "Category",
+      "indexes": ["slug (unique)", "parent", "isActive"],
+      "status": "pending"
+    },
+    {
+      "collection": "Vendor",
+      "indexes": ["user", "status", "KYC.verified"],
+      "status": "pending"
+    }
+  ],
+  "data_model_considerations": [
+    "Store price in cents/paise (integer) to avoid float precision issues",
+    "Use Mixed type for product attributes to handle varying product data",
+    "Implement optimistic locking for stock management",
+    "Track reserved stock for in-progress carts",
+    "Use text indexes for product search functionality"
+  ],
+  "apis_to_implement": [
+    {
+      "endpoint": "GET /api/products",
+      "description": "List products with filters, pagination, and search",
+      "filters": [
+        "category",
+        "price_range",
+        "vendor",
+        "isPublished",
+        "isFeatured"
+      ],
+      "status": "pending"
+    },
+    {
+      "endpoint": "GET /api/products/:slug",
+      "description": "Get single product by slug",
+      "response": "Product details with vendor and category info",
+      "status": "pending"
+    },
+    {
+      "endpoint": "POST /api/vendor/products",
+      "description": "Create product (vendor only)",
+      "validation": "Product schema validation",
+      "status": "pending"
+    },
+    {
+      "endpoint": "PUT /api/vendor/products/:id",
+      "description": "Update product (vendor only)",
+      "validation": "Product schema validation",
+      "status": "pending"
+    },
+    {
+      "endpoint": "DELETE /api/vendor/products/:id",
+      "description": "Delete product (vendor only)",
+      "validation": "Check if product has no active orders",
+      "status": "pending"
+    },
+    {
+      "endpoint": "GET /api/categories",
+      "description": "List all categories with hierarchy",
+      "response": "Categories with parent-child relationships",
+      "status": "pending"
+    },
+    {
+      "endpoint": "POST /api/admin/categories",
+      "description": "Create category (admin only)",
+      "validation": "Category schema validation",
+      "status": "pending"
+    },
+    {
+      "endpoint": "PUT /api/admin/categories/:id",
+      "description": "Update category (admin only)",
+      "validation": "Category schema validation",
+      "status": "pending"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "2.1",
+      "task": "Design and implement database schemas",
+      "description": "Create all Mongoose models with proper validation and relationships",
+      "estimated_time": "12 hours",
+      "status": "pending"
+    },
+    {
+      "id": "2.2",
+      "task": "Setup database indexing",
+      "description": "Implement all required indexes for performance optimization",
+      "estimated_time": "4 hours",
+      "status": "pending"
+    },
+    {
+      "id": "2.3",
+      "task": "Create seed script",
+      "description": "Build script to populate database with sample data for testing",
+      "estimated_time": "6 hours",
+      "status": "pending"
+    },
+    {
+      "id": "2.4",
+      "task": "Implement product CRUD endpoints",
+      "description": "Build vendor and admin endpoints for product management",
+      "estimated_time": "8 hours",
+      "status": "pending"
+    },
+    {
+      "id": "2.5",
+      "task": "Implement category management",
+      "description": "Build admin endpoints for category CRUD operations",
+      "estimated_time": "4 hours",
+      "status": "pending"
+    },
+    {
+      "id": "2.6",
+      "task": "Add search and pagination",
+      "description": "Implement product search with filters and pagination",
+      "estimated_time": "6 hours",
+      "status": "pending"
+    }
+  ],
+  "packages_to_install": [
+    "mongoose",
+    "multer (for file uploads)",
+    "sharp (for image processing)",
+    "slugify (for URL-friendly slugs)",
+    "faker (for seed data generation)"
+  ],
+  "notes": "Focus on designing flexible schemas that can handle various product types. Implement proper indexing early to avoid performance issues later. Use transactions for operations that affect multiple collections."
+}

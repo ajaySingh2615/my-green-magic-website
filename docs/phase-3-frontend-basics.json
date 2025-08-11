@@ -1,0 +1,389 @@
+{
+  "phase": "Phase 3 - Frontend Basics & Public UX",
+  "duration": "1 week",
+  "description": "Public product listing, product detail, cart flow, and authentication flows for customers and vendors",
+  "goals": [
+    "Setup React frontend with Vite and Tailwind CSS",
+    "Implement public product browsing experience",
+    "Create authentication flows (login/register)",
+    "Build cart functionality and basic checkout flow"
+  ],
+  "deliverables": [
+    "Ready public UX with product listing and single product page",
+    "Login/register integrated with backend",
+    "Cart UI with local persistence",
+    "Responsive design with Tailwind CSS"
+  ],
+  "tech_choices": {
+    "build_tool": "Vite + React",
+    "styling": "Tailwind CSS",
+    "routing": "React Router v6",
+    "state_management": "React Query (recommended) or RTK Query",
+    "forms": "react-hook-form + zod resolver",
+    "http_client": "axios or fetch",
+    "ui_components": "Headless UI or custom components"
+  },
+  "auth_flow_frontend": {
+    "access_token_storage": "Store in memory (React Query or Context), NOT localStorage",
+    "token_handling": "Send via Authorization header",
+    "refresh_handshake": "On 401, call /api/auth/refresh-token, retry original request",
+    "persistence": "Minimal state persistence across refresh, refresh on mount"
+  },
+  "pages_to_build": [
+    {
+      "type": "Public Pages",
+      "pages": [
+        {
+          "name": "Home",
+          "route": "/",
+          "features": [
+            "Hero section",
+            "Featured products",
+            "Categories showcase",
+            "Search bar"
+          ],
+          "status": "pending"
+        },
+        {
+          "name": "Products List",
+          "route": "/products",
+          "features": [
+            "Product grid",
+            "Filters (category, price, vendor)",
+            "Pagination",
+            "Search functionality"
+          ],
+          "status": "pending"
+        },
+        {
+          "name": "Product Detail",
+          "route": "/products/:slug",
+          "features": [
+            "Product images",
+            "Description",
+            "Price",
+            "Add to cart",
+            "Vendor info",
+            "Related products"
+          ],
+          "status": "pending"
+        },
+        {
+          "name": "Search Results",
+          "route": "/search",
+          "features": [
+            "Search input",
+            "Results display",
+            "Filters",
+            "Sort options"
+          ],
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "type": "Authentication Pages",
+      "pages": [
+        {
+          "name": "Customer Register",
+          "route": "/register",
+          "features": [
+            "Name, email, password",
+            "Form validation",
+            "Success redirect"
+          ],
+          "status": "pending"
+        },
+        {
+          "name": "Vendor Register",
+          "route": "/register/vendor",
+          "features": [
+            "Shop details",
+            "KYC information",
+            "Admin approval status"
+          ],
+          "status": "pending"
+        },
+        {
+          "name": "Login",
+          "route": "/login",
+          "features": ["Email/password", "Remember me", "Forgot password link"],
+          "status": "pending"
+        },
+        {
+          "name": "Forgot Password",
+          "route": "/forgot-password",
+          "features": ["Email input", "Reset link sending"],
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "type": "Protected Pages",
+      "pages": [
+        {
+          "name": "Customer Profile",
+          "route": "/profile",
+          "features": [
+            "Personal info",
+            "Order history",
+            "Addresses",
+            "Settings"
+          ],
+          "status": "pending"
+        },
+        {
+          "name": "Vendor Dashboard",
+          "route": "/vendor/dashboard",
+          "features": [
+            "Product management",
+            "Order overview",
+            "Sales analytics"
+          ],
+          "status": "pending"
+        },
+        {
+          "name": "Admin Dashboard",
+          "route": "/admin/dashboard",
+          "features": ["User management", "Vendor approvals", "Site analytics"],
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "type": "Shopping Pages",
+      "pages": [
+        {
+          "name": "Cart",
+          "route": "/cart",
+          "features": [
+            "Product list",
+            "Quantity adjustment",
+            "Price calculation",
+            "Checkout button"
+          ],
+          "status": "pending"
+        },
+        {
+          "name": "Checkout",
+          "route": "/checkout",
+          "features": [
+            "Address forms",
+            "Order summary",
+            "Payment simulation",
+            "Order confirmation"
+          ],
+          "status": "pending"
+        }
+      ]
+    }
+  ],
+  "components_to_build": [
+    {
+      "category": "Layout Components",
+      "components": [
+        {
+          "name": "Header",
+          "features": [
+            "Logo",
+            "Navigation",
+            "Search",
+            "User menu",
+            "Cart icon"
+          ],
+          "status": "pending"
+        },
+        {
+          "name": "Footer",
+          "features": ["Links", "Social media", "Contact info"],
+          "status": "pending"
+        },
+        {
+          "name": "Sidebar",
+          "features": ["Category navigation", "Filters", "Responsive toggle"],
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "category": "Product Components",
+      "components": [
+        {
+          "name": "ProductCard",
+          "features": [
+            "Image",
+            "Name",
+            "Price",
+            "Rating",
+            "Add to cart button"
+          ],
+          "status": "pending"
+        },
+        {
+          "name": "ProductGrid",
+          "features": [
+            "Responsive grid layout",
+            "Loading states",
+            "Empty states"
+          ],
+          "status": "pending"
+        },
+        {
+          "name": "ProductFilters",
+          "features": [
+            "Category filter",
+            "Price range",
+            "Vendor filter",
+            "Clear filters"
+          ],
+          "status": "pending"
+        },
+        {
+          "name": "ProductImageGallery",
+          "features": [
+            "Main image",
+            "Thumbnail navigation",
+            "Zoom functionality"
+          ],
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "category": "Form Components",
+      "components": [
+        {
+          "name": "LoginForm",
+          "features": [
+            "Email/password inputs",
+            "Validation",
+            "Submit button",
+            "Error handling"
+          ],
+          "status": "pending"
+        },
+        {
+          "name": "RegisterForm",
+          "features": [
+            "User details",
+            "Password confirmation",
+            "Terms checkbox",
+            "Validation"
+          ],
+          "status": "pending"
+        },
+        {
+          "name": "SearchForm",
+          "features": ["Search input", "Auto-suggest", "Search button"],
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "category": "Cart Components",
+      "components": [
+        {
+          "name": "CartItem",
+          "features": [
+            "Product image",
+            "Name",
+            "Price",
+            "Quantity controls",
+            "Remove button"
+          ],
+          "status": "pending"
+        },
+        {
+          "name": "CartSummary",
+          "features": [
+            "Subtotal",
+            "Tax",
+            "Shipping",
+            "Total",
+            "Checkout button"
+          ],
+          "status": "pending"
+        }
+      ]
+    }
+  ],
+  "state_management": {
+    "server_state": "React Query for API data fetching and caching",
+    "client_state": "React Context or Zustand for auth state and cart",
+    "form_state": "react-hook-form for form management",
+    "persistence": "Local storage for cart, session storage for temporary data"
+  },
+  "api_integration": {
+    "base_url": "http://localhost:5000/api (development)",
+    "interceptors": "Axios interceptors for token handling and refresh",
+    "error_handling": "Global error boundary and toast notifications",
+    "loading_states": "Skeleton loaders and loading spinners"
+  },
+  "tasks": [
+    {
+      "id": "3.1",
+      "task": "Setup Vite React project with Tailwind",
+      "description": "Initialize project, configure Tailwind CSS, setup folder structure",
+      "estimated_time": "4 hours",
+      "status": "pending"
+    },
+    {
+      "id": "3.2",
+      "task": "Implement routing and layout",
+      "description": "Setup React Router, create header, footer, and main layout",
+      "estimated_time": "6 hours",
+      "status": "pending"
+    },
+    {
+      "id": "3.3",
+      "task": "Build public product pages",
+      "description": "Create home page, product listing, and product detail pages",
+      "estimated_time": "12 hours",
+      "status": "pending"
+    },
+    {
+      "id": "3.4",
+      "task": "Implement authentication flows",
+      "description": "Build login, register forms with backend integration",
+      "estimated_time": "8 hours",
+      "status": "pending"
+    },
+    {
+      "id": "3.5",
+      "task": "Create cart functionality",
+      "description": "Implement cart UI, local storage, and checkout flow",
+      "estimated_time": "6 hours",
+      "status": "pending"
+    },
+    {
+      "id": "3.6",
+      "task": "Add search and filtering",
+      "description": "Implement search functionality and product filters",
+      "estimated_time": "4 hours",
+      "status": "pending"
+    }
+  ],
+  "packages_to_install": [
+    "react",
+    "react-dom",
+    "react-router-dom",
+    "vite",
+    "@vitejs/plugin-react",
+    "tailwindcss",
+    "autoprefixer",
+    "postcss",
+    "@tanstack/react-query",
+    "react-hook-form",
+    "@hookform/resolvers",
+    "zod",
+    "axios",
+    "lucide-react (for icons)",
+    "clsx (for conditional classes)"
+  ],
+  "responsive_design": {
+    "breakpoints": ["sm: 640px", "md: 768px", "lg: 1024px", "xl: 1280px"],
+    "mobile_first": "Design for mobile first, then enhance for larger screens",
+    "touch_friendly": "Ensure buttons and interactions work well on touch devices"
+  },
+  "notes": "Focus on creating a smooth user experience with proper loading states and error handling. Implement responsive design from the start. Use React Query for efficient data fetching and caching."
+}

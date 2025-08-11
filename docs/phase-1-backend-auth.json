@@ -1,0 +1,186 @@
+{
+  "phase": "Phase 1 - Backend Core & Authentication",
+  "duration": "1 week",
+  "description": "Production-ready authentication, role management, and basic user flows",
+  "goals": [
+    "Implement JWT-based authentication with refresh token rotation",
+    "Setup role management (customer/vendor/admin)",
+    "Create secure user flows and APIs",
+    "Implement security essentials and input validation"
+  ],
+  "deliverables": [
+    "End-to-end auth with refresh rotation + secure cookie",
+    "Postman collection for auth flows",
+    "User and RefreshToken models",
+    "Protected API endpoints with role-based access"
+  ],
+  "tech_choices": {
+    "framework": "express (or fastify)",
+    "database": "mongoose",
+    "password_hashing": "bcryptjs or argon2 (argon2 recommended)",
+    "jwt": "jsonwebtoken",
+    "cookies": "cookie-parser",
+    "security": "helmet, cors, express-rate-limit",
+    "logging": "winston",
+    "validation": "joi or zod"
+  },
+  "auth_design": {
+    "access_token": {
+      "type": "JWT",
+      "expiry": "15 minutes",
+      "contains": ["userId", "role", "iat", "exp", "tokenVersion"],
+      "sent_in": "Authorization header Bearer <accessToken>"
+    },
+    "refresh_token": {
+      "type": "JWT or opaque token",
+      "storage": "httpOnly secure cookie with SameSite=Strict",
+      "expiry": "30 days",
+      "rotation": "On refresh, issue new token and invalidate old one"
+    }
+  },
+  "apis_to_implement": [
+    {
+      "endpoint": "POST /api/auth/register",
+      "description": "Customer registration (default role: customer)",
+      "response": "Refresh token cookie + access token, redirect to products page",
+      "status": "pending"
+    },
+    {
+      "endpoint": "POST /api/auth/register/vendor",
+      "description": "Vendor signup (pending admin approval)",
+      "response": "Refresh token cookie + access token",
+      "status": "pending"
+    },
+    {
+      "endpoint": "POST /api/auth/login",
+      "description": "User login",
+      "response": "Access token + refresh cookie",
+      "status": "pending"
+    },
+    {
+      "endpoint": "POST /api/auth/refresh-token",
+      "description": "Exchange refresh cookie for new access token",
+      "response": "New access token + new refresh token",
+      "status": "pending"
+    },
+    {
+      "endpoint": "POST /api/auth/logout",
+      "description": "User logout",
+      "response": "Invalidate refresh token, clear cookie",
+      "status": "pending"
+    },
+    {
+      "endpoint": "GET /api/auth/me",
+      "description": "Get current user info",
+      "response": "User profile data",
+      "status": "pending"
+    }
+  ],
+  "database_models": [
+    {
+      "name": "User",
+      "fields": [
+        "name (required)",
+        "email (required, unique, lowercase)",
+        "passwordHash (required)",
+        "role (enum: customer/vendor/admin, default: customer)",
+        "isVendorApproved (boolean, default: false)",
+        "vendorRef (ObjectId ref to Vendor)",
+        "createdAt, updatedAt (timestamps)"
+      ],
+      "status": "pending"
+    },
+    {
+      "name": "RefreshToken",
+      "fields": [
+        "tokenId (required)",
+        "user (ObjectId ref to User)",
+        "expiresAt (required)",
+        "fingerprint (IP, userAgent)",
+        "revoked (boolean, default: false)"
+      ],
+      "status": "pending"
+    }
+  ],
+  "security_essentials": [
+    {
+      "item": "Rate-limit Auth routes",
+      "status": "pending"
+    },
+    {
+      "item": "Password policy + bcrypt/argon2 + salt",
+      "status": "pending"
+    },
+    {
+      "item": "Token versioning for global sign-out",
+      "status": "pending"
+    },
+    {
+      "item": "Helmet headers, CORS strict allow list",
+      "status": "pending"
+    },
+    {
+      "item": "Input validation with Joi/Zod",
+      "status": "pending"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "1.1",
+      "task": "Setup Express server with middleware",
+      "description": "Configure Express with helmet, cors, rate-limiting, and logging",
+      "estimated_time": "4 hours",
+      "status": "pending"
+    },
+    {
+      "id": "1.2",
+      "task": "Create User and RefreshToken models",
+      "description": "Implement Mongoose schemas with proper indexing and validation",
+      "estimated_time": "6 hours",
+      "status": "pending"
+    },
+    {
+      "id": "1.3",
+      "task": "Implement authentication endpoints",
+      "description": "Build register, login, refresh, logout, and me endpoints",
+      "estimated_time": "12 hours",
+      "status": "pending"
+    },
+    {
+      "id": "1.4",
+      "task": "Setup JWT middleware and role-based access",
+      "description": "Create middleware for protecting routes and checking roles",
+      "estimated_time": "6 hours",
+      "status": "pending"
+    },
+    {
+      "id": "1.5",
+      "task": "Implement security measures",
+      "description": "Add rate limiting, input validation, and security headers",
+      "estimated_time": "4 hours",
+      "status": "pending"
+    },
+    {
+      "id": "1.6",
+      "task": "Create Postman collection",
+      "description": "Build comprehensive API testing collection for auth flows",
+      "estimated_time": "2 hours",
+      "status": "pending"
+    }
+  ],
+  "packages_to_install": [
+    "express",
+    "mongoose",
+    "bcryptjs",
+    "jsonwebtoken",
+    "cookie-parser",
+    "helmet",
+    "cors",
+    "express-rate-limit",
+    "winston",
+    "joi",
+    "dotenv",
+    "express-validator"
+  ],
+  "notes": "This phase is critical for security. Focus on implementing proper JWT refresh token rotation and secure cookie handling. Test all auth flows thoroughly before moving to the next phase."
+}

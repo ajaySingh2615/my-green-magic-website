@@ -1,0 +1,378 @@
+{
+  "phase": "Phase 4 - Dashboards & Order Flow",
+  "duration": "2 weeks",
+  "description": "Build production flows for each role: customer, vendor, and admin dashboards with order management",
+  "goals": [
+    "Implement comprehensive customer order flows",
+    "Build vendor dashboard for product and order management",
+    "Create admin dashboard for site management",
+    "Implement order processing with stock management"
+  ],
+  "deliverables": [
+    "Dashboard UIs + secure APIs for all roles",
+    "Basic analytics (sales by day, top products)",
+    "Order management system with status tracking",
+    "Vendor onboarding and approval workflow"
+  ],
+  "customer_flows": [
+    {
+      "flow": "Browse & Search Products",
+      "features": [
+        "Product listing with filters",
+        "Search functionality",
+        "Category navigation",
+        "Product recommendations"
+      ],
+      "status": "pending"
+    },
+    {
+      "flow": "Cart Management",
+      "features": [
+        "Add/remove products",
+        "Quantity adjustment",
+        "Price calculation",
+        "Save for later"
+      ],
+      "status": "pending"
+    },
+    {
+      "flow": "Checkout Process",
+      "features": [
+        "Address selection/input",
+        "Order summary",
+        "Payment method selection",
+        "Order confirmation"
+      ],
+      "status": "pending"
+    },
+    {
+      "flow": "Order Management",
+      "features": [
+        "Order history",
+        "Order status tracking",
+        "Order details view",
+        "Cancel/return requests"
+      ],
+      "status": "pending"
+    }
+  ],
+  "vendor_flows": [
+    {
+      "flow": "Vendor Onboarding",
+      "features": [
+        "Registration form",
+        "KYC document upload",
+        "Admin approval workflow",
+        "Account activation"
+      ],
+      "status": "pending"
+    },
+    {
+      "flow": "Product Management",
+      "features": [
+        "Create/edit/delete products",
+        "Bulk upload via CSV",
+        "Product drafts and publishing",
+        "Inventory management"
+      ],
+      "status": "pending"
+    },
+    {
+      "flow": "Order Management",
+      "features": [
+        "View orders for vendor products",
+        "Order status updates",
+        "Shipping information",
+        "Order notifications"
+      ],
+      "status": "pending"
+    },
+    {
+      "flow": "Analytics Dashboard",
+      "features": [
+        "Sales overview",
+        "Top selling products",
+        "Revenue trends",
+        "Customer insights"
+      ],
+      "status": "pending"
+    }
+  ],
+  "admin_flows": [
+    {
+      "flow": "User Management",
+      "features": [
+        "View all users",
+        "Approve vendor registrations",
+        "Ban/suspend users",
+        "Role management"
+      ],
+      "status": "pending"
+    },
+    {
+      "flow": "Site Management",
+      "features": [
+        "Category management",
+        "Site configuration",
+        "Content management (banners)",
+        "System settings"
+      ],
+      "status": "pending"
+    },
+    {
+      "flow": "Order Oversight",
+      "features": [
+        "View all orders",
+        "Order status management",
+        "Refund processing",
+        "Order analytics"
+      ],
+      "status": "pending"
+    },
+    {
+      "flow": "Analytics & Reports",
+      "features": [
+        "Overall sales analytics",
+        "Vendor performance",
+        "Customer behavior",
+        "Revenue reports"
+      ],
+      "status": "pending"
+    }
+  ],
+  "order_management_system": {
+    "order_statuses": [
+      "pending",
+      "confirmed",
+      "processing",
+      "shipped",
+      "delivered",
+      "cancelled"
+    ],
+    "payment_statuses": ["pending", "paid", "failed", "refunded"],
+    "stock_management": "Use transactions with MongoDB sessions for order creation + stock decrement",
+    "notifications": "Email notifications to vendor & customer via SendGrid or nodemailer"
+  },
+  "dashboard_components": [
+    {
+      "role": "Customer Dashboard",
+      "components": [
+        {
+          "name": "Profile Overview",
+          "features": ["Personal info", "Addresses", "Preferences"],
+          "status": "pending"
+        },
+        {
+          "name": "Order History",
+          "features": ["Order list", "Status tracking", "Order details"],
+          "status": "pending"
+        },
+        {
+          "name": "Wishlist",
+          "features": ["Saved products", "Price alerts", "Add to cart"],
+          "status": "pending"
+        },
+        {
+          "name": "Settings",
+          "features": [
+            "Password change",
+            "Notification preferences",
+            "Privacy settings"
+          ],
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "role": "Vendor Dashboard",
+      "components": [
+        {
+          "name": "Overview Cards",
+          "features": [
+            "Total sales",
+            "Active orders",
+            "Products count",
+            "Revenue"
+          ],
+          "status": "pending"
+        },
+        {
+          "name": "Product Management",
+          "features": [
+            "Product list",
+            "Add/edit forms",
+            "Bulk operations",
+            "Inventory"
+          ],
+          "status": "pending"
+        },
+        {
+          "name": "Order Management",
+          "features": [
+            "Order list",
+            "Status updates",
+            "Shipping info",
+            "Notifications"
+          ],
+          "status": "pending"
+        },
+        {
+          "name": "Analytics Charts",
+          "features": [
+            "Sales trends",
+            "Product performance",
+            "Customer insights"
+          ],
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "role": "Admin Dashboard",
+      "components": [
+        {
+          "name": "System Overview",
+          "features": [
+            "Total users",
+            "Total orders",
+            "Revenue",
+            "Active vendors"
+          ],
+          "status": "pending"
+        },
+        {
+          "name": "User Management",
+          "features": [
+            "User list",
+            "Vendor approvals",
+            "Role management",
+            "User actions"
+          ],
+          "status": "pending"
+        },
+        {
+          "name": "Site Management",
+          "features": ["Categories", "Content", "Settings", "Configuration"],
+          "status": "pending"
+        },
+        {
+          "name": "Analytics & Reports",
+          "features": [
+            "Sales reports",
+            "User analytics",
+            "Vendor performance",
+            "System health"
+          ],
+          "status": "pending"
+        }
+      ]
+    }
+  ],
+  "apis_to_implement": [
+    {
+      "endpoint": "POST /api/orders",
+      "description": "Create new order",
+      "features": ["Order validation", "Stock check", "Transaction handling"],
+      "status": "pending"
+    },
+    {
+      "endpoint": "GET /api/orders/:id",
+      "description": "Get order details",
+      "features": ["Role-based access", "Order history", "Status tracking"],
+      "status": "pending"
+    },
+    {
+      "endpoint": "PUT /api/orders/:id/status",
+      "description": "Update order status",
+      "features": ["Status validation", "Notifications", "Audit trail"],
+      "status": "pending"
+    },
+    {
+      "endpoint": "GET /api/dashboard/vendor/sales",
+      "description": "Vendor sales analytics",
+      "features": ["Sales data", "Product performance", "Revenue trends"],
+      "status": "pending"
+    },
+    {
+      "endpoint": "GET /api/dashboard/admin/sales",
+      "description": "Admin sales analytics",
+      "features": ["Overall sales", "Vendor performance", "System metrics"],
+      "status": "pending"
+    },
+    {
+      "endpoint": "POST /api/admin/approve-vendor/:vendorId",
+      "description": "Approve vendor registration",
+      "features": ["Vendor approval", "Status update", "Notification"],
+      "status": "pending"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "4.1",
+      "task": "Implement order creation flow",
+      "description": "Build order creation with transactional stock decrement and validation",
+      "estimated_time": "12 hours",
+      "status": "pending"
+    },
+    {
+      "id": "4.2",
+      "task": "Create customer dashboard",
+      "description": "Build profile, order history, and settings pages for customers",
+      "estimated_time": "16 hours",
+      "status": "pending"
+    },
+    {
+      "id": "4.3",
+      "task": "Build vendor dashboard",
+      "description": "Create product management, order view, and analytics for vendors",
+      "estimated_time": "20 hours",
+      "status": "pending"
+    },
+    {
+      "id": "4.4",
+      "task": "Implement admin dashboard",
+      "description": "Build user management, vendor approvals, and site analytics for admins",
+      "estimated_time": "16 hours",
+      "status": "pending"
+    },
+    {
+      "id": "4.5",
+      "task": "Add analytics and reporting",
+      "description": "Implement basic analytics endpoints and dashboard charts",
+      "estimated_time": "12 hours",
+      "status": "pending"
+    },
+    {
+      "id": "4.6",
+      "task": "Setup notifications system",
+      "description": "Implement email notifications for orders and status updates",
+      "estimated_time": "8 hours",
+      "status": "pending"
+    }
+  ],
+  "packages_to_install": [
+    "chart.js (for analytics charts)",
+    "react-chartjs-2 (React wrapper for Chart.js)",
+    "date-fns (for date manipulation)",
+    "react-table (for data tables)",
+    "react-hook-form (for forms)",
+    "zod (for validation)",
+    "nodemailer (for email notifications)",
+    "sendgrid (alternative email service)"
+  ],
+  "security_considerations": [
+    "Role-based access control for all dashboard endpoints",
+    "Input validation for all forms and API calls",
+    "Audit logging for sensitive operations",
+    "Rate limiting for dashboard APIs",
+    "Secure file uploads for vendor documents"
+  ],
+  "performance_optimizations": [
+    "Pagination for large data sets",
+    "Caching for analytics data",
+    "Lazy loading for dashboard components",
+    "Optimized database queries with proper indexing",
+    "Image optimization for product images"
+  ],
+  "notes": "This phase focuses on building the core business logic and user experience for each role. Pay special attention to order flow integrity and stock management. Implement proper error handling and user feedback throughout the process."
+}

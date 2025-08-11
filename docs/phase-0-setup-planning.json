@@ -1,0 +1,93 @@
+{
+  "phase": "Phase 0 - Setup & Planning",
+  "duration": "1-2 days",
+  "description": "Repository setup, conventions, and boilerplate preparation",
+  "goals": [
+    "Create monorepo structure",
+    "Setup code style and linting",
+    "Initialize Git and CI templates",
+    "Create environment file conventions"
+  ],
+  "deliverables": [
+    "Repo with /client, /server, .github/workflows/ci.yml",
+    "Lint configs for both client and server",
+    "Environment file conventions and .env.example",
+    "Issue and PR templates"
+  ],
+  "tasks": [
+    {
+      "id": "0.1",
+      "task": "Create monorepo structure",
+      "description": "Decide between monorepo or 2 repos (recommended: monorepo with /server + /client + /infra)",
+      "estimated_time": "2 hours",
+      "status": "pending"
+    },
+    {
+      "id": "0.2",
+      "task": "Initialize Git repository",
+      "description": "Setup Git, CI templates, branch strategy (main, develop, feat/*)",
+      "estimated_time": "1 hour",
+      "status": "pending"
+    },
+    {
+      "id": "0.3",
+      "task": "Setup code style and linting",
+      "description": "Configure Prettier, ESLint for both client & server, Husky for pre-commit hooks, lint-staged",
+      "estimated_time": "3 hours",
+      "status": "pending"
+    },
+    {
+      "id": "0.4",
+      "task": "Setup environment file convention",
+      "description": "Create .env.example and environment file conventions",
+      "estimated_time": "1 hour",
+      "status": "pending"
+    },
+    {
+      "id": "0.5",
+      "task": "Create issue and PR templates",
+      "description": "Setup templates for issues and pull requests",
+      "estimated_time": "1 hour",
+      "status": "pending"
+    }
+  ],
+  "folder_structure": {
+    "root": "my-magic-website",
+    "client": "Frontend React application",
+    "server": "Backend Node.js application",
+    "infra": "Infrastructure and deployment files",
+    "docs": "Documentation and planning files",
+    ".github": "GitHub Actions and templates"
+  },
+  "packages_to_install": {
+    "root": [
+      "husky",
+      "lint-staged",
+      "prettier"
+    ],
+    "client": [
+      "react",
+      "react-dom",
+      "react-router-dom",
+      "vite",
+      "@vitejs/plugin-react",
+      "tailwindcss",
+      "autoprefixer",
+      "postcss"
+    ],
+    "server": [
+      "express",
+      "mongoose",
+      "bcryptjs",
+      "jsonwebtoken",
+      "cookie-parser",
+      "helmet",
+      "cors",
+      "express-rate-limit",
+      "winston",
+      "joi",
+      "dotenv"
+    ]
+  },
+  "notes": "This phase sets the foundation for the entire project. Focus on getting the development environment and conventions right before moving to actual development."
+}
